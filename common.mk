@@ -387,7 +387,10 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors-service.oplus-multihal \
     sensors.dynamic_sensor_hal \
     sensors.udfps \
-    sensors.fusionlight \
+    sensors.oplus
+
+$(call soong_config_set_bool,OPLUS_SENSORS,ENABLE_FUSIONLIGHT,true)
+$(call soong_config_set,OPLUS_SENSORS,BACKEND_SUBHAL_LIB_NAME,sensors.qsh.so)
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
